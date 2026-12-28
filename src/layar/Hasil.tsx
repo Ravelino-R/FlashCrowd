@@ -41,6 +41,13 @@ export function Hasil({ tantangan, ini, sebelum, bahasa, akhir, lanjut }: {
 
   return (
     <section className="hasil" data-lulus={ok}>
+      {ok && (
+        <div className="konfeti" aria-hidden="true" key={ini.hasil.jumlah + tulisSusunan(susunan, t)}>
+          {Array.from({ length: 36 }, (_, i) => (
+            <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${((i * 53) % 90) / 100}s`, animationDuration: `${1.8 + ((i * 29) % 12) / 10}s` }} />
+          ))}
+        </div>
+      )}
       <div className="putusan">
         <h2 ref={judul} tabIndex={-1}>{ok ? t.hasil.lulus : t.hasil.gagal}</h2>
         {ok ? <>

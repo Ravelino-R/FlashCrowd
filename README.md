@@ -8,6 +8,8 @@ Dibuat dengan React dan TypeScript, tanpa server. Tersedia dalam bahasa Indonesi
 
 ![Dua percobaan diputar berdampingan. Di kiri, empat server dengan antrean penuh. Di kanan, tiga server dengan cache dan jalan yang lengang](docs/gambar/banding.jpg)
 
+Orang di trotoar mengikuti catatan simulasi: mereka mengantre, maju, dilayani, pulang membawa belanjaan, atau berbalik karena ditolak. Orang, toko, dan kendaraannya bisa diklik, dan semua gerakan bisa dimatikan.
+
 ## Menambah server tidak selalu menolong
 
 Angka di bawah adalah pembeli yang berhasil, dari kerumunan yang dipakai di permainan. Seperti yang dilihat pemain, angkanya dibulatkan ke bawah.

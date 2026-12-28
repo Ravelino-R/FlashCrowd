@@ -161,16 +161,43 @@ test('ganti bahasa tidak mengubah susunan, dan pilihannya diingat', async ({ pag
 
 test('ganti bahasa saat dijeda tidak mengembalikan panggung ke awal', async ({ page: p }) => {
   await mulai(p)
-  const gambar = () => p.locator('.arena canvas').evaluate((k: HTMLCanvasElement) => k.toDataURL())
-  await p.waitForTimeout(500)
-  const kosong = await gambar()
   await tombol(p, t.toko.buka).click()
   await expect.poll(async () => Number(await p.locator('[data-angka="detik"]').textContent())).toBeGreaterThan(5)
   await tombol(p, t.toko.jeda).click()
   await tombol(p, t.umum.bahasa).click()
   await tombol(p, teks.en.umum.bahasa).click()
   await p.waitForTimeout(500)
-  expect(await gambar()).not.toBe(kosong)
+  expect(Number(await p.locator('.arena canvas').getAttribute('data-waktu'))).toBeGreaterThan(5000)
+})
+
+test('gerakan bisa dimatikan, lalu pilihannya diingat', async ({ page: p }) => {
+  await mulai(p)
+  await tombol(p, t.toko.buka).click()
+  await tombol(p, t.umum.hentikan).click()
+  await expect(p.getByRole('heading', { name: t.hasil.gagal })).toBeVisible()
+  const gambar = () => p.locator('.arena canvas').evaluate((k: HTMLCanvasElement) => k.toDataURL())
+  await p.waitForTimeout(300)
+  const a = await gambar()
+  await p.waitForTimeout(400)
+  expect(await gambar()).toBe(a)
+  await p.reload()
+  await expect(tombol(p, t.umum.nyalakan)).toBeVisible()
+})
+
+test('toko tetap hidup sebelum dibuka, dan loketnya bisa diklik', async ({ page: p }) => {
+  await mulai(p)
+  const kanvas = p.locator('.arena canvas')
+  const gambar = () => kanvas.evaluate((k: HTMLCanvasElement) => k.toDataURL())
+  const a = await gambar()
+  await expect.poll(gambar).not.toBe(a)
+  await tombol(p, t.umum.hentikan).click()
+  await p.waitForTimeout(300)
+  const b = await gambar()
+  const { width, height } = (await kanvas.boundingBox())!
+  await kanvas.hover({ position: { x: width * 0.42, y: height * 0.45 } })
+  await expect(kanvas).toHaveCSS('cursor', 'pointer')
+  await kanvas.click({ position: { x: width * 0.42, y: height * 0.45 } })
+  expect(await gambar()).not.toBe(b)
 })
 
 test('menutup "Cara hitungnya" mengembalikan fokus ke tombolnya', async ({ page: p }) => {

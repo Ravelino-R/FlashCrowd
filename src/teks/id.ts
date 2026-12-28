@@ -4,6 +4,8 @@ export const id = {
     bahasa: 'English',
     kembali: 'Kembali',
     daftar: 'Tantangan',
+    hentikan: 'Hentikan gerakan',
+    nyalakan: 'Nyalakan gerakan',
   },
   pembuka: {
     judul: 'Flash sale dimulai. Tokonya tumbang.',
@@ -32,6 +34,7 @@ export const id = {
     titik: 'Di antrean, satu orang mewakili {n} pembeli.',
     gagal: 'Ditolak atau menyerah',
     detik: 'Detik ke-',
+    petunjuk: 'Coba klik orang, toko, atau kendaraannya.',
     animasi: 'Animasi toko, dilihat dari jalan',
     puncak: 'Saat paling ramai: detik ke-{detik}',
   },
@@ -42,6 +45,19 @@ export const id = {
     kedaluwarsa: 'Kedaluwarsa',
     penuh: 'Penuh',
     terganggu: 'Terganggu',
+    isiServer: '{n} dari {semua} tempat terpakai',
+    isiDatabase: '{n} dari {semua} sambungan terpakai',
+    isiCache: 'Menyimpan halaman barang',
+  },
+  /** Ucapan saat diklik. */
+  kata: {
+    antre: ['Kapan giliran saya?', 'Semoga masih kebagian.', 'Antreannya panjang.', 'Sudah dari tadi di sini.'],
+    server: ['Yang ini, ya!', 'Sebentar lagi dapat.', 'Masih memuat...'],
+    berhasil: ['Dapat!', 'Murah sekali!', 'Akhirnya!'],
+    gagal: ['Tidak kebagian.', 'Capek menunggu.', 'Lain kali saja.'],
+    lewat: ['Mau ada flash sale, ya?', 'Jalan-jalan dulu.', 'Permisi!'],
+    mobil: ['Tin tin!', 'Tiiin!'],
+    kucing: ['Meong.', 'Meong?'],
   },
   akhir: {
     berhasil: 'Berhasil',
@@ -154,7 +170,7 @@ export const id = {
     tinggal: 'Permintaan yang ditinggalkan pembeli tetap dikerjakan sampai selesai, seperti di banyak server sungguhan.',
     teori: 'Pada kasus sederhana, waktu tunggunya dicocokkan dengan rumus Erlang C dari teori antrean. Selisihnya di bawah 5%.',
     batas: 'Yang tidak dihitung: jarak jaringan, server yang rusak, dan pembagian beban yang tidak rata. Biayanya hanya angka permainan.',
-    gambar: 'Animasinya hanya menggambar sebagian orang yang lewat. Angka dan grafiknya memakai semua pembeli.',
+    gambar: 'Animasinya hanya menggambar sebagian orang yang datang dan pulang, dan kendaraannya hiasan. Angka dan grafiknya memakai semua pembeli.',
     kode: 'Lihat kodenya',
   },
 }

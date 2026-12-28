@@ -3,17 +3,17 @@ import { type Susunan, jalankan } from '../simulasi/toko'
 import { biaya, lulus } from '../tantangan/nilai'
 import { BENIH, type Bagian, HARGA, TANTANGAN, type Tantangan as DataTantangan } from '../tantangan/tantangan'
 import { type Bahasa, angka, detik, isi, persen, teks } from '../teks/bahasa'
+import { Gambar } from './Gambar'
 import { Kurang, Tambah } from './Ikon'
 import { Hasil, type Percobaan, tulisSusunan } from './Hasil'
-import { type Pemutar, Panggung } from './Panggung'
+import { useGerakan } from './Gerakan'
+import { KakiPanggung, type Pemutar, Panggung } from './Panggung'
 import { potretPada, saatTerpadat } from './gerak'
 
 type Tahap = 'siap' | 'main' | 'jeda' | 'selesai'
 /** Waktu virtual per waktu sungguhan: 60 detik flash sale diputar sekitar 20 detik. */
 const LAJU = 3
 const CEPAT = 4
-
-const tanpaGerak = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut }: {
   tantangan: DataTantangan
@@ -24,6 +24,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
   lanjut: () => void
 }) {
   const x = teks[bahasa]
+  const { gerakan } = useGerakan()
   const nomor = TANTANGAN.indexOf(t)
   const [susunan, setSusunan] = useState<Susunan>(t.awal)
   const [ini, setIni] = useState<Percobaan>(() => ({ susunan: t.awal, hasil: jalankan(t.dunia, t.awal, BENIH) }))
@@ -57,7 +58,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
     setIni(baru)
     jam.current = 0
     setWaktu(0)
-    if (tanpaGerak()) return selesai(baru)
+    if (!gerakan) return selesai(baru)
     setTahap('main')
   }
 
@@ -72,6 +73,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
   }, [berjalan])
 
   useEffect(() => {
+    if (berjalan && !gerakan) return selesai(ini) // gerakan dimatikan di tengah percobaan
     if (tahap !== 'main' || tertutup) return
     let bingkai = 0
     let lalu = performance.now()
@@ -82,15 +84,15 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
       jam.current += dt * LAJU * (cepat ? CEPAT : 1)
       if (jam.current >= panjang) return selesai(ini)
       if (dt > 0) {
-        pemutar.current?.maju(jam.current, dt)
-        pemutarLama.current?.maju(jam.current, dt)
+        pemutar.current?.maju(jam.current)
+        pemutarLama.current?.maju(jam.current)
         setWaktu(Math.floor(jam.current / 100) * 100)
       }
       bingkai = requestAnimationFrame(putar)
     }
     bingkai = requestAnimationFrame(putar)
     return () => cancelAnimationFrame(bingkai)
-  }, [tahap, tertutup, cepat, panjang, ini])
+  }, [tahap, tertutup, cepat, panjang, ini, gerakan])
 
   const kini = potretPada(ini.hasil, tahap === 'selesai' ? Infinity : waktu)
   const gagal = kini.ditolak + kini.menyerah + kini.terlambat
@@ -101,7 +103,8 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
     return (
       <figure className="percobaan">
         {berdua && <figcaption><b>{nama}</b> {tulisSusunan(p.susunan, x)}</figcaption>}
-        <Panggung ref={ref} tantangan={t} susunan={p.susunan} hasil={p.hasil} teks={x} diamPada={tahap === 'selesai' ? padat : null} />
+        <Panggung ref={ref} tantangan={t} susunan={p.susunan} hasil={p.hasil} teks={x} diamPada={tahap === 'selesai' ? padat : null}
+          beku={tahap === 'jeda' || tertutup} sepi={tahap === 'siap'} lulus={tahap === 'selesai' && lulus(t, p.susunan, p.hasil)} />
         {tahap === 'selesai' && <p className="puncak">{isi(x.toko.puncak, { detik: Math.round(padat / 1000) })}</p>}
       </figure>
     )
@@ -124,6 +127,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
         {berdua && panggung(sebelum, pemutarLama, x.hasil.sebelum)}
         {panggung(tampil, pemutar, x.hasil.sekarang)}
       </div>
+      <KakiPanggung teks={x} />
 
       <div className="papan">
         <dl>
@@ -149,6 +153,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
         <ul>
           {(Object.keys(HARGA) as Bagian[]).filter((b) => t.terbuka.includes(b) || (b !== 'server' && t.awal[b])).map((b) => (
             <li key={b} data-bagian={b}>
+              <Gambar bagian={b} terpasang={b === 'server' ? susunan.server > t.awal.server : susunan[b]} />
               <div>
                 <h2>{x.bagian[b].nama}</h2>
                 <p>{x.bagian[b].manfaat} {x.bagian[b].akibat}</p>
@@ -156,7 +161,7 @@ export function Tantangan({ tantangan: t, bahasa, tertutup, lulusDengan, lanjut 
               {b === 'server' ? (
                 <div className="langkah">
                   <button type="button" aria-label={x.toko.kurangServer} disabled={berjalan || susunan.server <= t.awal.server} onClick={() => pasang({ server: susunan.server - 1 })}><Kurang /></button>
-                  <output>{susunan.server}</output>
+                  <output key={susunan.server}>{susunan.server}</output>
                   <button type="button" aria-label={x.toko.tambahServer} disabled={berjalan || susunan.server >= t.maksServer} onClick={() => pasang({ server: susunan.server + 1 })}><Tambah /></button>
                 </div>
               ) : t.awal[b] ? <small>{x.toko.bawaan}</small> : (

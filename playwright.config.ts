@@ -19,6 +19,7 @@ export default defineConfig({
     locale: 'id-ID',
     // Di komputer dipakai Chrome yang sudah terpasang; CI memakai Chromium.
     channel: process.env.CI ? undefined : 'chrome',
-    trace: 'retain-on-failure',
+    // Tanpa rekaman layar: panggungnya selalu bergerak, jadi rekamannya memperlambat semua tes.
+    trace: { mode: 'retain-on-failure', screenshots: false },
   },
 })

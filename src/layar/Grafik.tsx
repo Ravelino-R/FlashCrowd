@@ -53,7 +53,7 @@ export function Grafik({ hasil, sebelum, tutup, bahasa }: { hasil: Hasil; sebelu
           ))}
           {deret.map((d) => d.jenis === 'datang'
             ? <path key={d.jenis} className="luas" d={`${garis(d.isi)}L${x(detik)} ${y(0)}L${x(0)} ${y(0)}Z`} />
-            : <path key={d.jenis} className="garis" data-deret={d.jenis} d={garis(d.isi)} />)}
+            : <path key={d.jenis} className="garis" pathLength={1} data-deret={d.jenis} d={garis(d.isi)} />)}
           {pilih !== null && <>
             <path className="benang" d={`M${x(pilih)} ${atas}V${T - bawah}`} />
             {deret.map((d) => <circle key={d.jenis} data-deret={d.jenis} cx={x(pilih)} cy={y(d.isi[pilih]!)} r="4.5" />)}
