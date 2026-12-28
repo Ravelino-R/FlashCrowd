@@ -119,13 +119,13 @@ biaya(t, s): number; lulus(t, s, hasil): boolean; semuaSusunan(t): Susunan[]; te
 
 ### Tugas 5: Layar
 
-**Mulai setelah Ravelino memilih gaya visual.**
+**Gaya dipilih Ravelino 2026-12-28: jalan depan toko.** Orang mengantre di trotoar, server menjadi loket, database menjadi gudang.
 
-**Files:** Create `src/layar/{App,Pembuka,Tantangan,Panggung,Banding,Rapor,Hitungan}.tsx`, `src/main.tsx`, `src/gaya.css`, `uji/alur.spec.ts`.
+**Files:** Create `src/layar/{App,Pembuka,Tantangan,Panggung,Hasil,Grafik,Lembar,Ikon}.tsx`, `src/layar/{pelukis,gerak}.ts`, `src/main.tsx`, `src/gaya.css`, `uji/alur.spec.ts`.
 
-- [ ] Tes Playwright: lima tantangan selesai di komputer dan HP; satu tantangan selesai dengan papan tombol; dua klik cepat membuat satu percobaan; tab tersembunyi menjeda; `prefers-reduced-motion` menampilkan grafik dan angka; satu percobaan di bawah 1 detik dengan CPU diperlambat empat kali.
-- [ ] Buat layarnya: panggung Canvas, perbaikan, hasil, perbandingan berdampingan, rapor, dan "Cara hitungnya".
-- [ ] Lulus, tinjau di browser, commit.
+- [x] Tes Playwright: lima tantangan selesai di komputer dan HP; satu tantangan selesai dengan papan tombol; dua klik cepat membuat satu percobaan; tab tersembunyi menjeda; `prefers-reduced-motion` menampilkan grafik dan angka; satu percobaan di bawah 1 detik dengan CPU diperlambat empat kali.
+- [x] Buat layarnya: panggung Canvas, perbaikan, hasil, perbandingan berdampingan, rapor, dan "Cara hitungnya".
+- [x] Lulus, tinjau di browser, commit.
 
 ### Tugas 6: Siap terbit
 

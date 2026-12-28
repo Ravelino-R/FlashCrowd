@@ -45,9 +45,9 @@ test('angka mengikuti bahasa', () => {
 })
 
 test('detik dibulatkan ke atas, supaya 3,04 detik tidak tampak mencapai target 3 detik', () => {
-  expect(detik(3040, 'id')).toBe('3,1 dtk')
-  expect(detik(3040, 'en')).toBe('3.1 s')
-  expect(detik(3000, 'id')).toBe('3 dtk')
+  expect(detik(3040, 'id')).toBe('3,1\u00a0dtk')
+  expect(detik(3040, 'en')).toBe('3.1\u00a0s')
+  expect(detik(3000, 'id')).toBe('3\u00a0dtk')
 })
 
 test('persen dibulatkan ke bawah, supaya 96,99% tidak tampak mencapai target 97%', () => {

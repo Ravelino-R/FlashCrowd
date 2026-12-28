@@ -106,7 +106,7 @@ Halaman "Cara hitungnya" menjelaskan model dan batasnya: ini model yang disederh
 
 - React, TypeScript, Vite, Vitest, dan Playwright, dengan susunan folder seperti Bug Hunt. Kerumunan digambar di Canvas 2D; tombol dan angka tetap HTML biasa.
 - Simulasi terpisah penuh dari tampilan, tanpa React, supaya bisa diuji sendiri.
-- Gaya visual dipilih Ravelino dari beberapa contoh sebelum layar dibuat, dan harus berbeda dari Bug Hunt.
+- Gaya visual: jalan depan toko, dipilih Ravelino dari tiga contoh. Orang mengantre di trotoar, server menjadi loket, dan database menjadi gudang.
 - Bisa dipakai dengan sentuhan, tetikus, dan papan tombol. Status tidak hanya dibedakan dengan warna. Kalau perangkat meminta gerakan dikurangi, animasi diganti grafik dan angka.
 - Kemajuan disimpan di browser. Kalau penyimpanan ditolak atau rusak, permainan mulai dari awal.
 - Terbit di GitHub Pages, repo `FlashCrowd`, setelah disetujui Ravelino.

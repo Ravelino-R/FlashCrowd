@@ -46,4 +46,4 @@ export const angka = (n: number, b: Bahasa): string =>
 // `toFixed` membuang sisa hitungan pecahan, misalnya 97,00000001.
 export const persen = (n: number, b: Bahasa): string => `${angka(Math.floor(+(n * 10).toFixed(6)) / 10, b)}%`
 export const detik = (ms: number, b: Bahasa): string =>
-  `${angka(Math.ceil(ms / 100) / 10, b)} ${b === 'id' ? 'dtk' : 's'}`
+  `${angka(Math.ceil(ms / 100) / 10, b)}\u00a0${b === 'id' ? 'dtk' : 's'}`

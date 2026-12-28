@@ -1,0 +1,23 @@
+import { defineConfig } from '@playwright/test'
+
+const PORT = 4175
+
+export default defineConfig({
+  testDir: 'uji',
+  fullyParallel: true,
+  workers: 4,
+  forbidOnly: !!process.env.CI,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  webServer: {
+    command: `npx vite build --logLevel error && npx vite preview --port ${PORT} --strictPort`,
+    url: `http://localhost:${PORT}/FlashCrowd/`,
+    reuseExistingServer: false,
+  },
+  use: {
+    baseURL: `http://localhost:${PORT}/FlashCrowd/`,
+    locale: 'id-ID',
+    // Di komputer dipakai Chrome yang sudah terpasang; CI memakai Chromium.
+    channel: process.env.CI ? undefined : 'chrome',
+    trace: 'retain-on-failure',
+  },
+})
