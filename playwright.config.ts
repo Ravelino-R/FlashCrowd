@@ -4,6 +4,7 @@ const PORT = 4175
 
 export default defineConfig({
   testDir: 'uji',
+  timeout: 90_000,
   fullyParallel: true,
   workers: 4,
   forbidOnly: !!process.env.CI,

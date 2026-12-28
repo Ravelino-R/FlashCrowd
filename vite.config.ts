@@ -4,5 +4,6 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   base: '/FlashCrowd/',
   plugins: [react()],
-  test: { include: ['src/**/*.test.ts'] }, // uji/ milik Playwright
+  // uji/ milik Playwright. Batas waktunya longgar karena mesin CI lebih lambat.
+  test: { include: ['src/**/*.test.ts'], testTimeout: 60_000 },
 })

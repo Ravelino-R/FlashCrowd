@@ -28,6 +28,10 @@ export function Panggung({ tantangan, susunan, hasil, teks, diamPada, ref }: {
   }), [])
 
   useEffect(() => {
+    terakhir.current = 0
+  }, [hasil])
+
+  useEffect(() => {
     const k = kanvas.current!
     const g = k.getContext('2d')!
     let batal = false
@@ -42,7 +46,6 @@ export function Panggung({ tantangan, susunan, hasil, teks, diamPada, ref }: {
       gerak.current.diam(diamPada ?? terakhir.current)
       setSkala(gerak.current.skala)
     }
-    if (diamPada === null) terakhir.current = 0
     const pengamat = new ResizeObserver(siapkan)
     pengamat.observe(k)
     void document.fonts.load('800 14px "Bricolage Grotesque Variable"').then(siapkan)

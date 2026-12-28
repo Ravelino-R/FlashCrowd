@@ -131,4 +131,4 @@ biaya(t, s): number; lulus(t, s, hasil): boolean; semuaSusunan(t): Susunan[]; te
 
 **Files:** Create `README.md`, `.github/workflows/terbitkan.yml` (pola Bug Hunt), `public/`.
 
-- [ ] Semua tes dan build lulus, tinjauan akhir seluruh kode, commit. Minta izin Ravelino sebelum menerbitkan.
+- [x] Semua tes dan build lulus, tinjauan akhir seluruh kode, commit. Minta izin Ravelino sebelum menerbitkan.

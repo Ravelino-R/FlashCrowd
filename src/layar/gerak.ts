@@ -4,6 +4,8 @@ import { type Orang, buatPelukis } from './pelukis'
 
 // Yang pulang jauh lebih banyak daripada yang bisa diikuti mata, jadi hanya sebagian yang digambar.
 const SATU_DARI = { berhasil: 3, gagal: 2 }
+/** Waktu virtual. Satu bingkai paling jauh maju 600 ms, yaitu saat dipercepat. */
+const LOMPAT = 1000
 
 /** Mengubah catatan simulasi menjadi orang-orang yang berjalan. Angkanya tetap dari catatan. */
 export function buatGerak(g: CanvasRenderingContext2D, L: number, T: number, d: Dunia, s: Susunan, hasil: Hasil, teks: Teks) {
@@ -63,10 +65,23 @@ export function buatGerak(g: CanvasRenderingContext2D, L: number, T: number, d: 
   const potret = () => potretPada(hasil, waktu)
   const gambar = () => pelukis.gambar(potret(), orang, kapasitas, teks)
 
+  /** Gambar diam pada satu saat, tanpa orang yang sedang berjalan. */
+  function diam(pada: number) {
+    waktu = pada
+    orang = []
+    sisaBerhasil = sisaGagal = 0
+    samakan(potret(), potret())
+    for (const o of orang) [o.x, o.y] = [o.tujuanX, o.tujuanY]
+    gambar()
+  }
+
   return {
     skala,
+    diam,
     /** Melanjutkan animasi ke `ke` (waktu virtual); `dt` waktu sungguhan yang berlalu. */
     maju(ke: number, dt: number) {
+      // Lompatan jauh tidak dianimasikan, supaya semua yang terlewat tidak muncul sekaligus.
+      if (Math.abs(ke - waktu) > LOMPAT) return diam(ke)
       const a = potret()
       waktu = ke
       samakan(a, potret())
@@ -79,21 +94,12 @@ export function buatGerak(g: CanvasRenderingContext2D, L: number, T: number, d: 
       orang = orang.filter((o) => o.di !== 'pulang' || waktu - o.sejak < 2600)
       gambar()
     },
-    /** Gambar diam pada satu saat, tanpa orang yang sedang berjalan. */
-    diam(pada: number) {
-      waktu = pada
-      orang = []
-      sisaBerhasil = sisaGagal = 0
-      samakan(potret(), potret())
-      for (const o of orang) [o.x, o.y] = [o.tujuanX, o.tujuanY]
-      gambar()
-    },
   }
 }
 
 export const potretPada = (h: Hasil, ms: number): Potret =>
   h.catatan[Math.max(0, Math.min(h.catatan.length - 1, Math.floor(ms / 100)))]!
 
-/** Saat antrean terpanjang, untuk gambar diam setelah percobaan selesai. */
+/** Saat toko paling ramai, untuk gambar diam setelah percobaan selesai. */
 export const saatTerpadat = (h: Hasil): number =>
   h.catatan.reduce((a, b) => (b.antreServer + b.server > a.antreServer + a.server ? b : a)).t

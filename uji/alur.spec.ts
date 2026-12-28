@@ -159,6 +159,36 @@ test('ganti bahasa tidak mengubah susunan, dan pilihannya diingat', async ({ pag
   await expect(tombol(p, teks.en.pembuka.mulai)).toBeVisible()
 })
 
+test('ganti bahasa saat dijeda tidak mengembalikan panggung ke awal', async ({ page: p }) => {
+  await mulai(p)
+  const gambar = () => p.locator('.arena canvas').evaluate((k: HTMLCanvasElement) => k.toDataURL())
+  await p.waitForTimeout(500)
+  const kosong = await gambar()
+  await tombol(p, t.toko.buka).click()
+  await expect.poll(async () => Number(await p.locator('[data-angka="detik"]').textContent())).toBeGreaterThan(5)
+  await tombol(p, t.toko.jeda).click()
+  await tombol(p, t.umum.bahasa).click()
+  await tombol(p, teks.en.umum.bahasa).click()
+  await p.waitForTimeout(500)
+  expect(await gambar()).not.toBe(kosong)
+})
+
+test('menutup "Cara hitungnya" mengembalikan fokus ke tombolnya', async ({ page: p }) => {
+  await mulai(p)
+  await tombol(p, t.hitungan.judul).click()
+  await expect(p.getByRole('heading', { level: 1, name: t.hitungan.judul })).toBeFocused()
+  await tombol(p, t.umum.kembali).click()
+  await expect(tombol(p, t.hitungan.judul)).toBeFocused()
+})
+
+test('satu server dalam bahasa Inggris ditulis tunggal', async ({ page: p }) => {
+  await p.goto('./?lang=en')
+  await tombol(p, teks.en.pembuka.mulai).click()
+  await tombol(p, teks.en.toko.buka).click()
+  await tombol(p, teks.en.toko.lewati).click()
+  await expect(p.getByText('1 server', { exact: true })).toBeVisible()
+})
+
 test('melebihi anggaran tidak bisa dibuka, dan tantangan terkunci tidak bisa dipilih', async ({ page: p }) => {
   await mulai(p)
   for (let i = 0; i < 5; i++) await tombol(p, t.toko.tambahServer).click()

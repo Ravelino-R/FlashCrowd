@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { type Kemajuan, catat, terbuka } from '../permainan/permainan'
 import { baca, simpan } from '../permainan/simpanan'
 import { type IdTantangan, TANTANGAN } from '../tantangan/tantangan'
@@ -18,6 +18,7 @@ export function App() {
   const [kemajuan, setKemajuan] = useState<Kemajuan>(baca)
   const [layar, setLayar] = useState<Layar>('pembuka')
   const [hitungan, setHitungan] = useState(false)
+  const tombolHitungan = useRef<HTMLButtonElement>(null)
   const t = teks[bahasa]
   const tantangan = TANTANGAN.find((x) => x.id === layar)
 
@@ -61,11 +62,11 @@ export function App() {
           </nav>
         )}
         <div className="tautan">
-          <button type="button" onClick={() => setHitungan(true)}>{t.hitungan.judul}</button>
+          <button type="button" ref={tombolHitungan} onClick={() => setHitungan(true)}>{t.hitungan.judul}</button>
           <button type="button" lang={bahasa === 'id' ? 'en' : 'id'} onClick={gantiBahasa}>{t.umum.bahasa}</button>
         </div>
       </div>
-      {hitungan && <Hitungan teks={t} kembali={() => setHitungan(false)} />}
+      {hitungan && <Hitungan teks={t} kembali={() => { setHitungan(false); tombolHitungan.current!.focus() }} />}
       {/* Disembunyikan, bukan dibuang, supaya percobaan yang sedang dikerjakan tidak hilang. */}
       <div hidden={hitungan}>
         {layar === 'pembuka' && <Pembuka teks={t} lanjutan={Object.keys(kemajuan.terbaik).length > 0} mulai={() => ke(berikut(kemajuan))} />}

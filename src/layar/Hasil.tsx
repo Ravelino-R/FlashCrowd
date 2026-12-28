@@ -8,7 +8,7 @@ import { Grafik } from './Grafik'
 export type Percobaan = { susunan: Susunan; hasil: HasilSimulasi }
 
 export const tulisSusunan = (s: Susunan, t: Teks): string => [
-  isi(t.hasil.jumlahServer, { n: s.server }),
+  s.server === 1 ? t.hasil.satuServer : isi(t.hasil.jumlahServer, { n: s.server }),
   ...(['cache', 'satuPengambil', 'antrean', 'jeda', 'batas'] satisfies Bagian[]).filter((b) => s[b]).map((b) => t.bagian[b].nama.toLowerCase()),
 ].join(', ')
 
