@@ -100,7 +100,7 @@ buatKerumunan(dunia: Dunia, benih: number): Pembeli[]
 **Produces:**
 
 ```ts
-type Tantangan = { id: IdTantangan; dunia: Dunia; awal: Susunan; terbuka: Bagian[]; maksServer: number; anggaran: number; target: { berhasil: number; tunggu: number }; menggoda: Bagian | null }
+type Tantangan = { id: IdTantangan; dunia: Dunia; awal: Susunan; terbuka: Bagian[]; maksServer: number; anggaran: number; hemat: number; target: { berhasil: number; tunggu: number }; menggoda: Bagian | null }
 TANTANGAN: Tantangan[]; BENIH: number; HARGA: Record<Bagian, number>
 biaya(t, s): number; lulus(t, s, hasil): boolean; semuaSusunan(t): Susunan[]; termurah(t): number
 ```
@@ -112,10 +112,10 @@ biaya(t, s): number; lulus(t, s, hasil): boolean; semuaSusunan(t): Susunan[]; te
 
 **Files:** Create `src/permainan/{permainan,simpanan}.ts`, `src/teks/{id,en,bahasa}.ts`, beserta tesnya.
 
-**Produces:** `Kemajuan = { v: 1; terbuka: number; terbaik: Partial<Record<IdTantangan, number>> }`; `catat(k, id, biaya)`; `baca(): Kemajuan`; `simpan(k)`.
+**Produces:** `Kemajuan = { v: 1; terbaik: Partial<Record<IdTantangan, number>> }`; `baru()`; `terbuka(k, id)`; `catat(k, id, biaya)`; `hemat(k, id)`; `baca(): Kemajuan`; `simpan(k)`; `teks`, `isi`, `angka`, `persen`, `detik`, `bahasaAwal`, `simpanBahasa`.
 
-- [ ] Tes: lulus membuka tantangan berikutnya; biaya terbaik tidak naik; simpanan rusak, versi lain, atau ditolak kembali ke awal; kunci teks kedua bahasa sama.
-- [ ] Buat, lulus, commit.
+- [x] Tes: lulus membuka tantangan berikutnya; biaya terbaik tidak naik; simpanan rusak, versi lain, atau ditolak kembali ke awal; kunci teks kedua bahasa sama.
+- [x] Buat, lulus, commit.
 
 ### Tugas 5: Layar
 

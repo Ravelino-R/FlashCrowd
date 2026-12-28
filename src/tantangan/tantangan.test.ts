@@ -41,6 +41,7 @@ describe.each(TANTANGAN)('$id', (t) => {
   test('ada susunan yang lulus dalam anggaran', () => {
     expect(termurah(t)).toBeGreaterThan(0)
     expect(termurah(t)).toBeLessThanOrEqual(t.anggaran)
+    expect(t.hemat).toBe(termurah(t))
   })
 
   test('perbaikan yang menggoda gagal kalau sendirian', () => {

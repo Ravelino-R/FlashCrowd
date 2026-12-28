@@ -12,6 +12,8 @@ export type Tantangan = {
   terbuka: Bagian[]
   maksServer: number
   anggaran: number
+  /** Biaya susunan lulus yang termurah. Tesnya menghitung ulang angka ini. */
+  hemat: number
   /** Persen pembeli berhasil paling sedikit, dan waktu tunggu 95% pembeli paling lama (ms). */
   target: { berhasil: number; tunggu: number }
   /** Perbaikan yang tampak masuk akal, tetapi gagal kalau dipakai sendirian. */
@@ -57,6 +59,7 @@ export const TANTANGAN: Tantangan[] = [
     terbuka: ['server'],
     maksServer: 8,
     anggaran: 60,
+    hemat: 30,
     target: { berhasil: 97, tunggu: 3000 },
     menggoda: null,
   },
@@ -67,6 +70,7 @@ export const TANTANGAN: Tantangan[] = [
     terbuka: ['server', 'cache'],
     maksServer: 8,
     anggaran: 60,
+    hemat: 30,
     target: { berhasil: 97, tunggu: 3000 },
     menggoda: 'server',
   },
@@ -78,6 +82,7 @@ export const TANTANGAN: Tantangan[] = [
     terbuka: ['server', 'satuPengambil'],
     maksServer: 8,
     anggaran: 60,
+    hemat: 15,
     target: { berhasil: 97, tunggu: 3000 },
     menggoda: 'server',
   },
@@ -88,6 +93,7 @@ export const TANTANGAN: Tantangan[] = [
     terbuka: ['server', 'cache', 'antrean'],
     maksServer: 8,
     anggaran: 60,
+    hemat: 30,
     target: { berhasil: 97, tunggu: 3000 },
     menggoda: 'cache',
   },
@@ -99,6 +105,7 @@ export const TANTANGAN: Tantangan[] = [
     terbuka: ['server', 'jeda', 'batas'],
     maksServer: 8,
     anggaran: 60,
+    hemat: 25,
     target: { berhasil: 97, tunggu: 8000 },
     menggoda: 'server',
   },
