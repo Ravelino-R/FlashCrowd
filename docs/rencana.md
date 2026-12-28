@@ -80,9 +80,9 @@ jalankan(dunia: Dunia, susunan: Susunan, benih: number): Hasil
 buatKerumunan(dunia: Dunia, benih: number): Pembeli[]
 ```
 
-- [ ] Tes gagal dulu: percobaan sama menghasilkan `Hasil` identik; jumlah empat akhir = `jumlah`; toko lengang berhasil 100%; lonjakan membuat satu server menolak; permintaan basi tetap memakai database; satu pengambil hanya membaca sekali per barang; satu pengambil tanpa cache sama dengan tidak dipasang; pesanan antrean tidak ganda dan bisa `terlambat`; gangguan menghentikan layanan baru; `pertamaPenuh` menunjuk bagian yang benar.
-- [ ] Buat simulasinya. Lama layanan berdistribusi eksponensial, dibulatkan ke ms. Tempat server terpakai selama menunggu database.
-- [ ] `npm test` lulus, commit.
+- [x] Tes gagal dulu: percobaan sama menghasilkan `Hasil` identik; jumlah empat akhir = `jumlah`; toko lengang berhasil 100%; lonjakan membuat satu server menolak; permintaan basi tetap memakai database; satu pengambil hanya membaca sekali per barang; satu pengambil tanpa cache sama dengan tidak dipasang; pesanan antrean tidak ganda dan bisa `terlambat`; gangguan menghentikan layanan baru; `pertamaPenuh` menunjuk bagian yang benar.
+- [x] Buat simulasinya. Lama layanan berdistribusi eksponensial, dibulatkan ke ms. Tempat server terpakai selama menunggu database.
+- [x] `npm test` lulus, commit.
 
 ### Tugas 2: Cocok dengan teori
 
@@ -90,8 +90,8 @@ buatKerumunan(dunia: Dunia, benih: number): Pembeli[]
 
 **Produces:** `tungguErlangC(datangPerDetik, layananMs, pelayan): number` (rata-rata menunggu, ms).
 
-- [ ] Tes: M/M/1 dengan beban 0,5 dan layanan 100 ms menunggu 100 ms; simulasi berselisih paling banyak 5% dari rumus untuk (pelayan, beban) = (1; 0,5), (4; 0,8), (10; 0,9).
-- [ ] Buat rumusnya, lulus, commit.
+- [x] Tes: M/M/1 dengan beban 0,5 dan layanan 100 ms menunggu 100 ms; simulasi berselisih paling banyak 5% dari rumus untuk (pelayan, beban) = (1; 0,5), (4; 0,8), (10; 0,9).
+- [x] Buat rumusnya, lulus, commit.
 
 ### Tugas 3: Lima tantangan
 
@@ -105,8 +105,8 @@ TANTANGAN: Tantangan[]; BENIH: number; HARGA: Record<Bagian, number>
 biaya(t, s): number; lulus(t, s, hasil): boolean; semuaSusunan(t): Susunan[]; termurah(t): number
 ```
 
-- [ ] Tes untuk 20 benih: susunan awal gagal; ada susunan dalam anggaran yang lulus; perbaikan yang menggoda gagal sendirian; keputusan tiap susunan sama di semua benih; kerumunan 2.000 sampai 6.000.
-- [ ] Setel angkanya sampai lulus dan tidak mepet, commit.
+- [x] Tes untuk 20 benih: susunan awal gagal; ada susunan dalam anggaran yang lulus; perbaikan yang menggoda gagal sendirian; keputusan tiap susunan sama di semua benih; kerumunan 2.000 sampai 6.000.
+- [x] Setel angkanya sampai lulus dan tidak mepet, commit.
 
 ### Tugas 4: Kemajuan dan teks
 

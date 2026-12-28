@@ -82,7 +82,7 @@ Perbaikan terbuka bertahap mengikuti tantangan. Setiap tantangan mulai dari susu
 
 **Target:** persentase pembeli berhasil, waktu tunggu yang dirasakan 95% pembeli, dan anggaran. Target yang tercapai membuka tantangan berikutnya. Lencana "Paling hemat" diberikan kalau tidak ada susunan lulus yang lebih murah. Tidak ada batas percobaan.
 
-**Angkanya belum ditetapkan.** Kapasitas, harga, jadwal lonjakan, dan target ditentukan dengan skrip yang mencoba semua susunan. Syaratnya:
+**Angkanya** ada di `src/tantangan/tantangan.ts`, ditetapkan dengan mencoba semua susunan. Syaratnya diuji otomatis:
 
 - susunan awal gagal;
 - paling sedikit satu susunan lulus dalam anggaran;
@@ -97,6 +97,8 @@ Perbaikan terbuka bertahap mengikuti tantangan. Setiap tantangan mulai dari susu
 - Seluruh percobaan dihitung dulu, lalu diputar sebagai animasi sekitar 20 detik. Pemain bisa mempercepat, menjeda, atau langsung melihat hasil.
 - Kerumunannya 2.000 sampai 6.000 pembeli per tantangan. Di layar, satu titik boleh mewakili beberapa pembeli, dan jumlahnya ditulis.
 - "Bagian yang pertama penuh" diambil dari catatan simulasi, bukan teks tetap per tantangan.
+
+Semua server dianggap satu kumpulan tempat kerja dengan pembagi beban yang sempurna. Lama layanan acak (eksponensial).
 
 Halaman "Cara hitungnya" menjelaskan model dan batasnya: ini model yang disederhanakan, bukan pengukuran server asli.
 
